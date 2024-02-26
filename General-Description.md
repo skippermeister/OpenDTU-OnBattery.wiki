@@ -24,7 +24,7 @@ Connection options:
 
 5. Modules configurable via macros in the platform-override.ini (compilation required)
 
-6. Zero Export to Grid PI Regler für bis zu 2 Hoymiles Wechselrichter am Tage.
+6. Zero Export to Grid PI controller for up to 2 Hoymiles inverters per day.
 
 7. Automatic charging of the Pylontech battery with the Meanwell charger using excess solar power. Integrated security features. The Daly BMS is integrated in the same manner but not fully tested.
 * Temperature monitoring
