@@ -4,8 +4,14 @@ This fork differs from the OpenDTU-onBattery from https://github.com/helgeerbe/O
 * Type1: a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
 * Type2: a TTL to RS485 module with an autmatic selfdriven /RE DE logic. Needs only RX and TX lines
 
-2. Charger from Meanwell instead of Huawei. Supported are:
-Mea* nwell NPB-450-24 (not tested)
+2. Daly BMS module integrated as an additional battery provider.
+Connection options:
+* RS232 (RX and TX)
+* Type 1 RS485 - a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
+* Type 2 RS485 - a TTL to RS485 module with an autmatic selfdriven /RE DE logic. Needs only RX and TX lines
+
+3. Charger from Meanwell instead of Huawei. Supported are:
+* Meanwell NPB-450-24 (not tested)
 * Meanwell NPB-750-24 (not tested)
 * Meanwell NPB-1200-24 (not tested)
 * Meanwell NPB-1700-24 (not tested)
@@ -14,16 +20,16 @@ Mea* nwell NPB-450-24 (not tested)
 * Meanwell NPB-1200-48 (tested)
 * Meanwell NPB-1700-48 (not tested)
 
-3. Automatic control of the DC connection between the Pylontech battery and a Hoymiles inverter for power generation at night. Contains logic for controlling 2 MosFET transistors via 2 GPIO pins with pre-charge function for pre-charging the inverter's input capacitors (soft start). 
+4. Automatic control of the DC connection between the Pylontech battery and a Hoymiles inverter for power generation at night. Contains logic for controlling 2 MosFET transistors via 2 GPIO pins with pre-charge function for pre-charging the inverter's input capacitors (soft start). 
 
-4. Modules configurable via macros in the platform-override.ini (compilation required)
+5. Modules configurable via macros in the platform-override.ini (compilation required)
 
-5. Zero Export to Grid PI Regler für bis zu 2 Hoymiles Wechselrichter am Tage.
+6. Zero Export to Grid PI Regler für bis zu 2 Hoymiles Wechselrichter am Tage.
 
-6. Automatic charging of the Pylontech battery with the Meanwell charger using excess solar power. Integrated security features.
+7. Automatic charging of the Pylontech battery with the Meanwell charger using excess solar power. Integrated security features. The Daly BMS is integrated in the same manner but not fully tested.
 * Temperature monitoring
 * SOC monitoring
 * Over and under voltage monitoring.
 * Monitoring long-term discharge (>30 no charge)
 
-7. Module for LED strips with 2 pieces of WS2812 LEDs as status display for network and inverter
+8. Module for LED strips with 2 pieces of WS2812 LEDs as status display for network and inverter
