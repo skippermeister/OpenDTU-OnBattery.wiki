@@ -2,13 +2,13 @@
 
 ### 1. Pylontech Batterie connected via RS485 using two different RS485 Modules
 * Type1: a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
-* Type2: a TTL to RS485 module with an autmatic selfdriven /RE DE logic. Needs only RX and TX lines
+* Type2: a TTL to RS485 module with an automatic selfdriven /RE DE logic. Needs only RX and TX lines
 
 ### 2. Daly BMS module integrated as an additional battery provider.
 Connection options:
 * RS232 (RX and TX)
 * Type 1 RS485 - a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
-* Type 2 RS485 - a TTL to RS485 module with an autmatic selfdriven /RE DE logic. Needs only RX and TX lines
+* Type 2 RS485 - a TTL to RS485 module with an automatic selfdriven /RE DE logic. Needs only RX and TX lines
 
 ### 3. Charger from Meanwell instead of Huawei. Supported are:
 * Meanwell NPB-450-24 (not tested)
