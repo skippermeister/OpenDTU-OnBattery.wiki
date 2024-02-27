@@ -34,6 +34,7 @@ using excess solar power. Integrated security features.
 * Temperature monitoring
 * SOC monitoring
 * Over and under voltage monitoring.
+* Monitoring request of charge from the battery (Pylontech's Immediately Charge Request below 5%-9% and 9%-13%)
 * Monitoring long-term discharge (>30 no charge) The Daly BMS is integrated in the same manner but not fully tested.
 
 ### 8. LED_Strip Module
