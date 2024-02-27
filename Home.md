@@ -40,11 +40,13 @@ using excess solar power. Integrated security features.
 The Daly BMS is integrated in the same manner but not fully tested.
 
 ### 8. LED_Strip Module
-for LED strips with 2 pieces of WS2812 LEDs as status display for network and inverter
+for LED strips with 2 pieces of WS2812 LEDs as status display for network and inverter.
+
 If the Led_Single or Led_Strip module is deactivated in platformio_override.ini, the Led tab is hidden in the WebGUI under Settings->Hardware
 
 ### 9. Display_Graphic module extension
-ePaper display and preparation for a software SPI (not tested)
+ePaper display and preparation for a software SPI (not tested).
+
 If the Display_Graphic module is deactivated in platformio_override.ini, the Display tab is hidden in the WebGUI under Settings->Hardware
 
 ### 10. ModbusDTU module
