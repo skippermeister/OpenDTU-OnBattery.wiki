@@ -2,7 +2,7 @@
 
 ### 1. Pylontech Batterie connected via RS485 using two different RS485 Modules
 * Type1: a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
-* Type2: a TTL to RS485 module with an automatic selfdriven /RE DE logic. Needs only RX and TX lines
+* Type2: a TTL to RS485 module with an automatic self driven /RE DE logic. Needs only RX and TX lines
 
 ### 2. Daly BMS module integrated as an additional battery provider.
 Connection options:
