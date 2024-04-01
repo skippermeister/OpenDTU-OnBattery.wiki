@@ -31,6 +31,9 @@ Connection options:
 * Meanwell NPB-1200-48 (tested)
 * Meanwell NPB-1700-48 (not tested)
 
+When initializing the MeanWell module, an attempt is made to set Bid 10 (EEP_OFF) of the Meanwell charger in the SYSTEM_CONFIG register. This prevents the EEPROM from being damaged early by the periodic writing of the current values.
+Unfortunately this is not yet implemented on my charger.
+
 ### 4. Automatic control of the DC connection between the Pylontech battery and a Hoymiles inverter
 for power generation at night. Contains a logic for controlling 2 MosFET transistors via 2 GPIO pins with pre-charge function for pre-charging the inverter's input capacitors (soft start).
 
