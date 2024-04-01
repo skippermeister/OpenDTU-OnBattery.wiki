@@ -56,3 +56,12 @@ If the Display_Graphic module is deactivated in platformio_override.ini, the Dis
 
 ### 10. ModbusDTU module
 to simulate either a Fronius Smart Meter TS 65A-3 or an original DTU via ModusIP (both not yet finally tested)
+
+### 11. PowerMeter module runs in an own task
+The PowerMeter module is now its own task (xTaskCreatePinnedToCore) and runs parallel to the main loop (Scheduler). The PowerMeter module no longer blocks the program flow. It is tested with Shelly3EM via HTTP and with a SDM630 emulator (self-developed with esphome) via RS485.
+
+A SoftwareSerial Port is used to connect an Eastron SDMxxx. However, in platform_override.ini you can switch to hardware serial port 2 (USE_POWERMETER_SERIAL2, but not recommended)
+I changed the library EspSoftwareSerial (from Version 8.0.2) and it is now part of the included libraries. My tests have shown that port 0 can be used as a TX port on the ESP32. To do this, I adapted the isValidPin function in SofwareSerial.h.
+Here too I support the two RS485 adapters (Type 1 and Type 2). The handling of transmitter activation for Type 1 is handled by the EspSoftwareSerial library or uart in the case of HardwareSerial.
+
+The SMA_HM module can be activated via a macro switch in platformio_override.ini (USE_SMA_HM) and is deactivated by default. The SMA_HM module is still running in the main loop in the scheduler. Changes still need to be made and tests carried out here.
