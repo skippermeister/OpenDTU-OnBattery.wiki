@@ -77,8 +77,8 @@ The SMA_HM module can be activated via a macro switch in platformio_override.ini
 
 ### 12. Add an additional parameter for Sunrise and Sunset
 Now you can select between the 5 options for sunrise and sunset
-Standard dawn (90.8°)
-Nautical dawn (102°)
-Civil dawn (96°)
-Astronomical dawn (108°)
-Special angle for sun rise (60..120°) and sun set (60..120°)
+* Standard dawn (90.8°)
+* Nautical dawn (102°)
+* Civil dawn (96°)
+* Astronomical dawn (108°)
+* Special angle for sun rise (60..120°) and sun set (60..120°)
