@@ -74,3 +74,11 @@ I changed the library EspSoftwareSerial (from Version 8.0.2) and it is now part 
 Here too I support the two RS485 adapters (Type 1 and Type 2). The handling of transmitter activation for Type 1 is handled by the EspSoftwareSerial library or uart in the case of HardwareSerial.
 
 The SMA_HM module can be activated via a macro switch in platformio_override.ini (USE_SMA_HM) and is deactivated by default. The SMA_HM module is still running in the main loop in the scheduler. Changes still need to be made and tests carried out here.
+
+### 12. Add an additional parameter for Sunrise and Sunset
+Now you can select between the 5 options for sunrise and sunset
+Standard dawn (90.8°)
+Nautical dawn (102°)
+Civil dawn (96°)
+Astronomical dawn (108°)
+Special angle for sun rise (60..120°) and sun set (60..120°)
