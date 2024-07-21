@@ -77,6 +77,9 @@ in the platform-override.ini (compilation required)
 ### 6. Zero Export to Grid PI controller
 for up to 2 Hoymiles inverters per day.
 
+
+If you only have one inverter for day and night operation, then this controller must not be activated, otherwise it will compete with the DPL.
+
 ### 7. Automatic charging of the Pylontech battery with the Meanwell charger
 using excess solar power. Integrated security features.
 * Temperature monitoring
