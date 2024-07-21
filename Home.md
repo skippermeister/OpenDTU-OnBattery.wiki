@@ -37,6 +37,10 @@ Unfortunately this is not yet implemented on my charger.
 ### 4. Automatic control of the DC connection between the Pylontech battery and a Hoymiles inverter
 for power generation at night. Contains a logic for controlling 2 MosFET transistors via 2 GPIO pins with pre-charge function for pre-charging the inverter's input capacitors (soft start).
 
+If the parameters PRE_CHARGE_PIN and FULL_POWER_PIN are in the platformio.ini or platformio_override.ini or in the pin_mapping.json 
+`"batteryConnectedInverter":{ "pre_charge":-1, "full_power":-1 },`
+be set to -1, then the handling of the MosFETs is ignored and the DPL works just like in the original OpenDTU-onBattery
+
 ### 5. Modules configurable via macros
 in the platform-override.ini (compilation required)
 
@@ -50,6 +54,10 @@ using excess solar power. Integrated security features.
 * Over and under voltage monitoring.
 * Monitoring request of charge from the battery (Pylontech's Immediately Charge Request below 5%-9% and 9%-13%)
 * Monitoring long-term discharge (>30 no charge) 
+
+If the MeanWell charger is switched off in the LiveView of the WebGUI, the automatic charging system monitors the battery. If the battery requests a FullChargeRequest or ImmediatelyChargeRequest, the Meanwell charger charges the battery during the day to 
+* up to 100% for FullChargeRequest 
+* and to the value of Battery.Stop_Charging_BatterySoC_Threshold for ImmediatellyChargeRequest.
 
 The Daly BMS is integrated in the same manner but not fully tested.
 
@@ -67,7 +75,7 @@ If the Display_Graphic module is deactivated in platformio_override.ini, the Dis
 to simulate either a Fronius Smart Meter TS 65A-3 or an original DTU via ModusIP (both not yet finally tested)
 
 ### 11. PowerMeter module runs in an own task
-The PowerMeter module is now its own task (xTaskCreatePinnedToCore) and runs parallel to the main loop (Scheduler). The PowerMeter module no longer blocks the program flow. It is tested with Shelly3EM via HTTP and with a SDM630 emulator (self-developed with esphome) via RS485.
+The PowerMeter module is now asynchron to the main Scheduler loop and implemented as in original OpenDTU-onBattery. The PowerMeter module no longer blocks the program flow. It is tested with Shelly3EM via HTTP and with a SDM630 emulator (self-developed with esphome) via RS485.
 
 A SoftwareSerial Port is used to connect an Eastron SDMxxx. However, in platform_override.ini you can switch to hardware serial port 2 (USE_POWERMETER_SERIAL2, but not recommended)
 I changed the library EspSoftwareSerial (from Version 8.0.2) and it is now part of the included libraries. My tests have shown that port 0 can be used as a TX port on the ESP32. To do this, I adapted the isValidPin function in SofwareSerial.h.
