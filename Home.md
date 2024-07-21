@@ -28,7 +28,8 @@ In my setup, the ZeroExport PI controller is intended for the inverter, which pr
 
 A note for the Meanwell power supply. Make sure that you get a power supply with a newer software version. The manual then has at least version 7. The newer version supports the EEPROM write disable function. Ask your supplier. Unfortunately, I still have an older software version that does not contain this function.
 
-### 1. Pylontech Batterie connected via RS485 using two different RS485 Modules
+### 1. Pylontech and Pytes Battery Provider
+### 1a. Pylontech Batterie connected via RS485 using two different RS485 Modules
 * Type1: a module with a simple MAX3485 or SP3485 Chip, needs RX, TX and RTS (/RE DE)
 
 ![image](https://github.com/skippermeister/OpenDTU-OnBattery/assets/146529906/a41976ad-1472-47c9-988e-e0eec42b27fd)
@@ -42,6 +43,15 @@ The following constellations have been successfully tested so far:
 * _1x US2000C_
 * _1x US3000C_
 * _2x US5000_
+
+### 1b. Pylontech Battery connected via CAN0 Bus or MCP2515 CAN Bus Controller
+Implemented but not yet tested.
+If the CAN0 bus is used for communication with the Pylontech battery, then the MeanWell charger cannot be used on the CAN0 bus at the same time. The MeanWell charger would then have to be connected to the MCP2515 CAN bus controller. This is implemented in the MeanWell_can.cpp module (can be activated via macro), but not tested. The communication of a Pylontech battery via MCP2515 CAN bus controller has been implemented but not yet tested. If the Pylontech battery is not to be connected via RS485, then the variant via MCP2515 is recommended for the Pylontech battery. However, using my OpenDTU-onBattery fork for a Pylontech battery with CAN0 or MCP2515 CAN bus controller makes no sense.
+
+### 1c. Pytes Battery connected via CAN0 or MCP2515 CAN Bus Controller
+Implemented but not yet tested.
+The communication of a Pytes battery via MCP2515 CAN bus controller has been implemented but not yet tested. The MCP2515 variant is recommended for the Pytes battery.
+If the CAN0 bus is used for communication with the Pytes battery, then the MeanWell charger cannot be used on the CAN0 bus at the same time. The MeanWell charger would then have to be connected to the MCP2515 CAN bus controller. This is implemented in the MeanWell_can.cpp module (can be activated via macro), but not tested.
 
 ### 2. Daly BMS module integrated as an additional battery provider.
 Connection options:
