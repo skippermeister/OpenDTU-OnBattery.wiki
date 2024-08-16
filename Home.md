@@ -44,14 +44,13 @@ The following constellations have been successfully tested so far:
 * _1x US3000C_
 * _2x US5000_
 
-### 1b. Pylontech Battery connected via CAN0 Bus or MCP2515 CAN Bus Controller
-Implemented but not yet tested.
-If the CAN0 bus is used for communication with the Pylontech battery, then the MeanWell charger cannot be used on the CAN0 bus at the same time. The MeanWell charger would then have to be connected to the MCP2515 CAN bus controller. This is implemented in the MeanWell_can.cpp module (can be activated via macro), but not tested. The communication of a Pylontech battery via MCP2515 CAN bus controller has been implemented but not yet tested. If the Pylontech battery is not to be connected via RS485, then the variant via MCP2515 is recommended for the Pylontech battery. However, using my OpenDTU-onBattery fork for a Pylontech battery with CAN0 or MCP2515 CAN bus controller makes no sense.
+### 1b. Pylontech Battery connected via CAN0 Bus or MCP2515 CAN Bus or an I2C CAN Bus Controller Controller
+Implemented but not fully tested.
+If the CAN0 bus is used for communication with a battery, then the charger charger (Meanwell or HUAWEI) cannot be used on the CAN0 bus at the same time. The charger would then have to be connected to the MCP2515 CAN bus controller or I2C CAN Bus Controller. This is implemented in the MeanWell_can.cpp and Huawei_can.cpp module, but not fully tested. The communication of a CAN Bus connected batteries via MCP2515 CAN bus controller and I2C CAN Bus Controller has been implemented but not fully tested. If the battery is not to be connected via RS485, then the variant via MCP2515 is recommended for the Pylontech battery. However, using my OpenDTU-onBattery fork for a Pylontech battery with CAN0 or MCP2515 CAN bus controller makes no sense.
 
 ### 1c. Pytes Battery connected via CAN0 or MCP2515 CAN Bus Controller
 Implemented but not yet tested.
-The communication of a Pytes battery via MCP2515 CAN bus controller has been implemented but not yet tested. The MCP2515 variant is recommended for the Pytes battery.
-If the CAN0 bus is used for communication with the Pytes battery, then the MeanWell charger cannot be used on the CAN0 bus at the same time. The MeanWell charger would then have to be connected to the MCP2515 CAN bus controller. This is implemented in the MeanWell_can.cpp module (can be activated via macro), but not tested.
+The communication of a Pytes battery via CAN0 bus, MCP2515 CAN bus controller and I2C CAN Bus Controller has been implemented but not yet fully tested. If the CAN0 bus is used for communication with the Pytes battery, then the charger cannot be used on the CAN0 bus at the same time. The charger would then have to be connected to the MCP2515 CAN bus controller or I2C CAN Bus Controller. This is implemented in the MeanWell_can.cpp and Huawei_can.cpp module (can be activated via macros USE_CHARGER_MEANWELL or USE_CHARGER_HAWEI. Don't activate both macros together).
 
 ### 2. Daly BMS module integrated as an additional battery provider.
 Connection options:
@@ -82,11 +81,10 @@ be set to -1, then the handling of the MosFETs is ignored and the DPL works just
 See also here https://github.com/skippermeister/OpenDTU-OnBattery/discussions/7#discussioncomment-10107072
 
 ### 5. Modules configurable via macros
-in the platform-override.ini (compilation required)
+in the platformio.ini platformio-override.ini (compilation required)
 
 ### 6. Zero Export to Grid PI controller
 for up to 2 Hoymiles inverters per day.
-
 
 If you only have one inverter for day and night operation, then this controller must not be activated, otherwise it will compete with the DPL.
 
@@ -112,7 +110,7 @@ If the Led_Single or Led_Strip module is deactivated in platformio_override.ini,
 ### 9. Display_Graphic module extension
 ePaper display and preparation for a software SPI (not tested).
 
-If the Display_Graphic module is deactivated in platformio_override.ini, the Display tab is hidden in the WebGUI under Settings->Hardware
+If the Display_Graphic module is deactivated in platformio.ini or platformio_override.ini, the Display tab is hidden in the WebGUI under Settings->Hardware
 
 ### 10. ModbusDTU module
 to simulate either a Fronius Smart Meter TS 65A-3 or an original DTU via ModusIP (both not yet finally tested)
@@ -120,7 +118,7 @@ to simulate either a Fronius Smart Meter TS 65A-3 or an original DTU via ModusIP
 ### 11. PowerMeter module runs in an own task
 The PowerMeter module is now asynchron to the main Scheduler loop and implemented as in original OpenDTU-onBattery. The PowerMeter module no longer blocks the program flow. It is tested with Shelly3EM via HTTP and with a SDM630 emulator (self-developed with esphome) via RS485.
 
-A SoftwareSerial Port is used to connect an Eastron SDMxxx. However, in platform_override.ini you can switch to hardware serial port  (USE_POWERMETER_HWSERIAL, but not recommended)
+A SoftwareSerial Port is used to connect an Eastron SDMxxx. However, in platformio.ini or platformio_override.ini you can switch to hardware serial port  (USE_POWERMETER_HWSERIAL, but not recommended)
 I changed the library EspSoftwareSerial (from Version 8.0.2) and it is now part of the included libraries. My tests have shown that GPIO 0 can be used as a TX port on the ESP32. To do this, I adapted the isValidPin function in SofwareSerial.h.
 Here too I support the two RS485 adapters (Type 1 and Type 2). The handling of transmitter activation for Type 1 is handled by the EspSoftwareSerial library or uart in the case of HardwareSerial.
 
@@ -168,7 +166,8 @@ For the Charger:
 * I2C1 with an I2C CAN Bus Controller (from SeeedStudio)
 
 For the battery:
-* still RS485
+* RS485 via typ 1 and typ 2 adapter (see above)
+* RS232 (including wakeup signal for Daly BMS)
 * CAN0 (ESP32 internal CAN bus)
 * MCP2515
 * I2C0 with an I2C CAN Bus Controller (from SeeedStudio)
