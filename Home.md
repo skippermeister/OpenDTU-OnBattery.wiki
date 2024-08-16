@@ -133,3 +133,90 @@ Now you can select between the 5 options for sunrise and sunset
 * Civil dawn (96°)
 * Astronomical dawn (108°)
 * Special angle for sun rise (60..120°) and sun set (60..120°)
+
+### 13. Modification of CMT2300A GPIOs
+On my module, GPIO1 and GPIO2 were routed to the outside of the 8-pin header. This caused my CMT module to flood the CPU with interrupts after a few seconds. The solution was to set GPIO2 and GPIO3 to -1.
+Be sure to note my new pin mapping, e.g. "ESP32_S3_USB_CMT_HUAWEI.json".
+A few changes have been made, as the GPIOs of the CMT module can now be mapped internally in the CMT chip (e.g. Interrupt1 on GPIO2 and Interrupt2 on GPIO1). The CMT module uses the interrupts to report to the ESP CPU whether something has been received or whether a packet has been sent.
+
+The mapping of the GPIO pins is implemented using the two additional parameters `chip_int1gpio` and `chip_int2gpio` as in the following example.
+If these parameters are set to -1 or omitted, the CMT driver assumes that Int1 is routed to GPIO2 and Int2 to GPIO3 (default).
+The routing example is for my CMT2300A module and routes the actual GPIO1 pin of the chip module to the designated GPIO3 ports of the 8-pin header.
+To put it another way. My module has the chip pin GPIO1 and GPIO2 routed to the outside of the 8-pin header.
+
+`"cmt": {`<br>
+    `"clk": 10,`<br>
+    `"cs": 9,`<br>
+    `"fcs": 11,`<br>
+    `"sdio": 12,`<br>
+    `"gpio2": 14,`<br>
+    `"gpio3": 13,`<br>
+    `"chip_int1gpio": 2,`<br>
+    `"chip_int2gpio": 1`<br>
+`},`<br>
+
+This is what my module looks like:
+
+![CMT2300A Modul Solarzero white](https://github.com/user-attachments/assets/98d17167-a4e7-4fbb-8592-27ccd9d9d3d1)
+
+### 14. Extended CAN communications via different interfaces
+
+For the Charger:
+* CAN0 (ESP32 internal CAN bus)
+* MCP2515
+* I2C0 with an I2C CAN Bus Controller (from SeeedStudio)
+* I2C1 with an I2C CAN Bus Controller (from SeeedStudio)
+
+For the battery:
+* still RS485
+* CAN0 (ESP32 internal CAN bus)
+* MCP2515
+* I2C0 with an I2C CAN Bus Controller (from SeeedStudio)
+* I2C1 with an I2C CAN Bus Controller (from SeeedStudio)
+
+This is what the Seeed Studio I2C CAN Bus Controller my module looks like:
+
+![SeeedStudio I2C CAN Bus Controller](https://github.com/user-attachments/assets/c919d6e5-caab-40c8-845e-ce18aaaab8c9)
+
+You can see how the interfaces are distinguished in the pin mapping file “ESP32_S3_USB_CMT_HUAWEI.json”.
+A new library “I2C_CAN_Arduino” has been added for the SeeedStudio I2C CAN bus module. I adapted this to the ESP32 CPU family.
+The SeeedStudio CAN Bus Controller is an MCP2515 with an ATMEGA168 CPU. So it provides CAN bus communication via I2C.
+This is intended to ensure that NRF24+CMT+Charger is possible via CAN and battery via CAN, i.e. 2x SPI plus 2x CAN bus.
+
+For the charger (Meanwell or Huawei) via an MCP2515, the section in the pinmapping file looks like this:
+
+`"charger": {`<br>
+    `"mcp2515_irq": 4,`<br>
+    `"mcp2515_clk": 5,`<br>
+    `"mcp2515_mosi": 6,`
+    `"mcp2515_miso": 7,`<br>
+    `"mcp2515_cs": 15,`<br>
+    `"power": 16`<br>
+`},`<br>
+
+and via the SeeedStudio module connected to the I2C0 bus it looks like this:
+
+`"charger": {`<br>
+    `"i2c0_scl": 18,`<br>
+    `"i2c0_sda": 17`<br>
+`},`<br>
+
+and via the internal CAN0 bus it looks like this:
+
+`"charger": {`<br>
+    `"can0_rx": 3,`<br>
+    `"can0_tx": 8`<br>
+`},`<br>
+
+For the battery it is as follows, here using CAN0 as an example:
+
+`"battery": {`<br>
+    `"can0_rx": 45,`<br>
+    `"can0_tx": 47`<br>
+`},`<br>
+
+The pin numbers are exemplary and must be adapted to your own requirements.
+
+### 15. Simultaneous use of an MCP2515 and CMT2300A
+The SPIPortManager supports the dynamic assignment of the existing SPI ports. ESP32 and ESP32-S2 as well as ESp32-S3 have 2 freely available SPI ports. The SPI port is assigned according to the series of initialized SPI devices. This means that the CMT2300A module can be used alongside the MCP2515 for the Huwei or Meanwell power supply (Huawei is not yet tested).
+ 
