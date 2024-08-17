@@ -16,11 +16,17 @@ Point 7 means that if the Meanwell charger charges the battery during the day, t
 
 If you only have one inverter for day and night operation, you should set the parameters for your environment in the platformio.ini or platformio_override.ini as follows
 
-`-DPRE_CHARGE_PIN=-1 ; MosFET transistor`
+`-DPRE_CHARGE_PIN=-1 ; MosFET transistor`<br>
 `-DFULL_POWER_PIN=-1 ; MosFET transistor`
 
-or set the parameters `"batteryConnectedInverter":{ "pre_charge":-1, "full_power":-1 },` in your pin_mapping.json file. 
-This deactivates my changes in the DPL and the DPL behaves exactly as in the original openDTU-onBattery. These two pins control MosFETs which in my setup connect the DC lines from the battery to the inverter and switch them off in the morning. If these parameters are set to -1, then the manageBatteryDCpowerSwitch() functions and all other changes I implemented in the PowerLimiter.cpp module are ignored.
+or set the parameters 
+
+`"batteryConnectedInverter":{`<br>
+ `"pre_charge":-1,`<br>
+ `"full_power":-1`<br> 
+`},`<br>
+in your pin_mapping.json file. 
+This deactivates my changes in the DPL and the DPL behaves exactly as in the original openDTU-onBattery. These two pins control MosFETs which in my setup connect the DC lines from the battery to the inverter and switch them off in the morning. If these parameters are set to -1, then the `manageBatteryDCpowerSwitch()` functions and all other changes I implemented in the PowerLimiter.cpp module are ignored.
 
 The note in the PowerLimiter regarding "A charger should be activated" must be observed because in winter the solar power will not be sufficient to charge the battery. The battery will have to be recharged within 3 months and the Victron cannot do that with the solar panels from around November to February. The sun is then simply too low. I use the Meanwell NPB-450-48 charger, which communicates via CAN bus (the internal CAN bus of the ESP32) (see module MeanWell_can.cpp).
 
@@ -46,7 +52,7 @@ The following constellations have been successfully tested so far:
 
 ### 1b. Pylontech Battery connected via CAN0 Bus or MCP2515 CAN Bus or an I2C CAN Bus Controller Controller
 Implemented but not fully tested.
-If the CAN0 bus is used for communication with a battery, then the charger charger (Meanwell or HUAWEI) cannot be used on the CAN0 bus at the same time. The charger would then have to be connected to the MCP2515 CAN bus controller or I2C CAN Bus Controller. This is implemented in the MeanWell_can.cpp and Huawei_can.cpp module, but not fully tested. The communication of a CAN Bus connected batteries via MCP2515 CAN bus controller and I2C CAN Bus Controller has been implemented but not fully tested. If the battery is not to be connected via RS485, then the variant via MCP2515 is recommended for the Pylontech battery. However, using my OpenDTU-onBattery fork for a Pylontech battery with CAN0 or MCP2515 CAN bus controller makes no sense.
+If the CAN0 bus is used for communication with a battery, then the charger charger (Meanwell or HUAWEI) cannot be used on the CAN0 bus at the same time. The charger would then have to be connected to the MCP2515 CAN bus controller or I2C CAN Bus Controller. This is implemented in the MeanWell_can.cpp and Huawei_can.cpp module, but not fully tested. The communication of a CAN Bus connected batteries via MCP2515 CAN bus controller and I2C CAN Bus Controller has been implemented but not fully tested. This is implemented in the module BatteryCanReceiver.cpp. If the battery is not to be connected via RS485, then the variant via MCP2515 is recommended for the Pylontech battery. However, using my OpenDTU-onBattery fork for a Pylontech battery with CAN0 or MCP2515 CAN bus controller makes no sense.
 
 ### 1c. Pytes Battery connected via CAN0 or MCP2515 CAN Bus Controller
 Implemented but not yet tested.
@@ -74,8 +80,13 @@ Unfortunately this is not yet implemented on my charger.
 ### 4. Automatic control of the DC connection between the Pylontech battery and a Hoymiles inverter
 for power generation at night. Contains a logic for controlling 2 MosFET transistors via 2 GPIO pins with pre-charge function for pre-charging the inverter's input capacitors (soft start).
 
-If the parameters PRE_CHARGE_PIN and FULL_POWER_PIN are in the platformio.ini or platformio_override.ini or in the pin_mapping.json 
-`"batteryConnectedInverter":{ "pre_charge":-1, "full_power":-1 },`
+If the parameters PRE_CHARGE_PIN and FULL_POWER_PIN are in the platformio.ini or platformio_override.ini or in the pin_mapping.json
+
+`"batteryConnectedInverter":{`<br>
+ `"pre_charge":-1,`<br>
+ `"full_power":-1`<br>
+`},`<br>
+
 be set to -1, then the handling of the MosFETs is ignored and the DPL works just like in the original OpenDTU-onBattery
 
 See also here https://github.com/skippermeister/OpenDTU-OnBattery/discussions/7#discussioncomment-10107072
