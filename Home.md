@@ -229,4 +229,48 @@ The pin numbers are exemplary and must be adapted to your own requirements.
 
 ### 15. Simultaneous use of an MCP2515 and CMT2300A
 The SPIPortManager supports the dynamic assignment of the existing SPI ports. ESP32 and ESP32-S2 as well as ESp32-S3 have 2 freely available SPI ports. The SPI port is assigned according to the series of initialized SPI devices. This means that the CMT2300A module can be used alongside the MCP2515 for the Huwei or Meanwell power supply (Huawei is not yet tested).
- 
+
+### 16. Configuring and compiling your own environment
+In order to adapt the binary code to your own board and requirements as well as to minimize the required flash and RAM resources, individual adjustments can be made via macros in the `platformio.ini` and `platoformio_override.ini` files.
+
+The driver modules for the charger and battery can be activated as follows:
+To select the used charger module
+
+`-DUSE_CHARGER_MEANWELL`<br>
+or
+
+`-DUSE_CHARGER_HUAWEI`<br>
+and for the the CAN Bus Controller
+
+`-DUSE_CHARGER_CAN0`<br>
+`-DUSE_CHARGER_MCP2515`<br>
+`-DUSE_CHARGER_I2C`<br>
+
+To select the used battery module
+
+`-DUSE_PYLONTECH_CAN_RECEIVER`<br>
+or
+
+`-DUSE_PYLONTECH_RS485_RECEIVER`<br>
+or
+
+`-DUSE_PYTES_CAN_RECEIVER`<br>
+or
+`-DUSE_JKBMS_CONTROLLER`<br>
+or
+
+`-DUSE_DALYBMS_CONTROLLER`<br>
+or
+
+`-DUSE_VICTRON_SMART_SHUNT`<br>
+or
+
+`-DUSE_MQTT_BATTERY`<br>
+
+and if selected a CAN Bus connected battery select the CAN Bus Controller as follows:
+
+`-DUSE_BATTERY_CAN0`<br>
+`-DUSE_BATTERY_MCP2515`<br>
+`-DUSE_BATTERY_I2C`<br>
+
+A recompilation is then required 
